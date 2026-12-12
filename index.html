@@ -399,6 +399,7 @@ html { font-size: 92%; }
 .tabbar .tab { padding: .85rem 1.1rem .75rem; font-size: .95rem; color: var(--fg-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
 .tabbar .tab:first-child { margin-left: -1.1rem; }
 .tabbar .tab:hover { color: var(--accent-deep); }
+@media (max-width: 720px) { .tabbar .tab { padding: .8rem .7rem .7rem; font-size: .9rem; } .tabbar .tab:first-child { margin-left: -.7rem; } }
 .tabbar .tab.on { color: var(--accent-deep); font-weight: 700; border-bottom-color: var(--accent); }
 .tabbar .tab-er, .tabbar .tab-er.on { color: var(--rust-700); }
 .tabbar .tab-er.on { border-bottom-color: var(--rust-700); }
@@ -511,6 +512,34 @@ html { font-size: 92%; }
 .er-own small { color: var(--fg-faint); font-size: .72rem; }
 .er-ownml { display: block; margin-top: .2rem; font-size: .9rem; color: var(--fg-muted); white-space: nowrap; }
 .er-ownml b { font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); } .er-r { font-size: .88rem; }
+
+/* ===== 手機版 ===== */
+@media (max-width: 720px) {
+  .er-tbl, .er-tbl tbody { display: block; width: 100%; }
+  .er-tbl thead { display: none; }
+  .er-tbl tr { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .9rem; padding: .85rem .9rem; border-top: 1px solid var(--line); }
+  .er-tbl tr:first-child { border-top: 0; }
+  .er-tbl td { display: block; padding: 0 !important; border: 0 !important; overflow-wrap: normal; white-space: normal; }
+  .er-tbl td:nth-child(1) { grid-column: 1 / -1; }
+  .er-tbl td:nth-child(4) { grid-column: 1; grid-row: 2; }
+  .er-tbl td:nth-child(5) { grid-column: 2; grid-row: 2; padding: .35rem .5rem !important; border-radius: var(--radius-sm); }
+  .er-tbl td:nth-child(2) { grid-column: 1; grid-row: 3; }
+  .er-tbl td:nth-child(3) { grid-column: 2; grid-row: 3; }
+  .er-tbl td:nth-child(6) { grid-column: 1 / -1; grid-row: 4; }
+  .er-tbl td:nth-child(n+2)::before { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--fg-faint); margin-bottom: .1rem; }
+  .er-tbl td:nth-child(2)::before { content: '原液'; }
+  .er-tbl td:nth-child(3)::before { content: '建議劑量'; }
+  .er-tbl td:nth-child(4)::before { content: '抽'; }
+  .er-tbl td:nth-child(5)::before { content: '自訂'; }
+  .er-tbl td:nth-child(6)::before { content: '途徑'; }
+  .er-tbl td:nth-child(6) .er-note { display: inline; margin-left: .4rem; }
+  .er-note { max-width: none; }
+  .er-main .er-ml { font-size: 1.6rem; }
+  .er-c, .er-d, .er-r { white-space: normal; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .reftbl { min-width: 560px; }
+  .reftbl td { min-width: 0; }
+}
 </style>
 </head>
 <body class="ah" style="--nav-h:0px;">
