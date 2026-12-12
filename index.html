@@ -876,7 +876,7 @@ function cPlan() {
     '<div class="rstep"><span class="rn">1</span><span class="rk">一小時</span><span>' + (K === 1
       ? f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg ＝ <b>' + f(perH, 3) + ' mg</b>'
       : f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg × 60 分鐘 ＝ ' + f(CP.c_X * CP.c_bw * 60, 1) + ' µg ＝ <b>' + f(perH, 3) + ' mg</b>') + '</span></div>' +
-    '<div class="rstep"><span class="rn">2</span><span class="rk">每 mL</span><span>1 mL/h 要剛好給這麼多 → 每 1 mL 裝 <b>' + f(perH, 3) + ' mg</b>（濃度 ' + f(perH, 3) + ' mg/mL）</span></div>' +
+    '<div class="rstep"><span class="rn">2</span><span class="rk">每 mL</span><span>1 mL/h 要剛好給這麼多（<b>1 = ' + f(CP.c_X) + '</b> ' + U + '）→ 每 1 mL 裝 <b>' + f(perH, 3) + ' mg</b>（濃度 ' + f(perH, 3) + ' mg/mL）</span></div>' +
     '<div class="rstep"><span class="rn">3</span><span class="rk">針筒</span><span>' + f(perH, 3) + ' mg/mL × ' + f(CP.c_V) + ' mL ＝ ' + f(mg) + ' mg ÷ 原液 ' + f(CP.c_cs) + ' mg/mL → 抽原液 <b>' + f(stock) + ' mL</b> ＋ N/S <b>' + f(CP.c_V - stock) + ' mL</b></span></div>' +
     '</div>' + (stock > CP.c_V ? '<p class="bad" style="color:var(--red);font-weight:600;margin:.4rem 0 0;">原液量超過針筒總量，請把「1 mL/h ＝」調小或加大針筒。</p>' : '');
 }
