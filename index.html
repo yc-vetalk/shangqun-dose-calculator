@@ -379,9 +379,11 @@ body.ah footer.note-footer { background: none; border: 0; }
 
 :root { --measure: 92ch; }
 .pagewrap { --max: 1360px; padding-top: 2.2rem; }
-.pagehead__inner { padding: 2.4rem var(--sp-5) 1.9rem; }
+html { font-size: 92%; }
+.pagehead__inner { padding: 1.5rem var(--sp-5) 1.2rem; }
+.frac { max-width: 470px !important; }
 .sq-brand { display: flex; align-items: center; gap: 1.1rem; }
-.pagehead .sq-logo { display: block; height: 64px !important; width: auto !important; max-width: none !important; margin: 0; border: 0 !important; background: none !important; }
+.pagehead .sq-logo { display: block; height: 54px !important; width: auto !important; max-width: none !important; margin: 0; border: 0 !important; background: none !important; }
 .sq-brand .page-eyebrow { margin-bottom: .25rem; }
 .page-eyebrow { margin: 0 0 .55rem; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-mid); }
 .page-title { font-size: clamp(1.45rem, 1.15rem + .8vw, 1.85rem); font-weight: 650; letter-spacing: .04em; line-height: 1.3; }
