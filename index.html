@@ -461,7 +461,7 @@ html { font-size: 92%; }
 .recipe .rstep { display: flex; gap: .7rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid var(--line); }
 .recipe .rstep:first-child { border-top: 0; }
 .recipe .rn { flex: 0 0 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: .78rem; font-weight: 700; color: var(--bg); background: var(--accent); }
-.recipe .rk { flex: 0 0 3.2em; font-size: .85rem; font-weight: 700; color: var(--accent-deep); }
+.recipe .rk { flex: 0 0 3.8em; white-space: nowrap; font-size: .85rem; font-weight: 700; color: var(--accent-deep); }
 .recipe b { font-family: var(--mono); color: var(--accent-deep); }
 .recipe .sub { font-size: .85rem; color: var(--fg-muted); }
 .rule { font-size: 1.05rem; line-height: 1.9; margin: 0; padding-left: 1.4em; }
@@ -877,7 +877,8 @@ function cPlan() {
       ? f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg ＝ <b>' + f(perH, 3) + ' mg</b>'
       : f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg × 60 分鐘 ＝ ' + f(CP.c_X * CP.c_bw * 60, 1) + ' µg ＝ <b>' + f(perH, 3) + ' mg</b>') + '</span></div>' +
     '<div class="rstep"><span class="rn">2</span><span class="rk">每 mL</span><span>1 mL/h 要剛好給這麼多（<b>1 = ' + f(CP.c_X) + '</b> ' + U + '）→ 每 1 mL 裝 <b>' + f(perH, 3) + ' mg</b>（濃度 ' + f(perH, 3) + ' mg/mL）</span></div>' +
-    '<div class="rstep"><span class="rn">3</span><span class="rk">針筒</span><span>' + f(perH, 3) + ' mg/mL × ' + f(CP.c_V) + ' mL ＝ ' + f(mg) + ' mg ÷ 原液 ' + f(CP.c_cs) + ' mg/mL → 抽原液 <b>' + f(stock) + ' mL</b> ＋ N/S <b>' + f(CP.c_V - stock) + ' mL</b></span></div>' +
+    '<div class="rstep"><span class="rn">3</span><span class="rk">抽原液</span><span>' + f(CP.c_V) + ' mL 針筒共要 ' + f(perH, 3) + ' mg/mL × ' + f(CP.c_V) + ' mL ＝ ' + f(mg) + ' mg → ' + f(mg) + ' mg ÷ 原液 ' + f(CP.c_cs) + ' mg/mL ＝ 抽原液 <b>' + f(stock) + ' mL</b></span></div>' +
+    '<div class="rstep"><span class="rn">4</span><span class="rk">加 N/S</span><span>' + f(CP.c_V) + ' − ' + f(stock) + ' ＝ N/S <b>' + f(CP.c_V - stock) + ' mL</b> → 共 ' + f(CP.c_V) + ' mL（1 = ' + f(CP.c_X) + ' ' + U + '）</span></div>' +
     '</div>' + (stock > CP.c_V ? '<p class="bad" style="color:var(--red);font-weight:600;margin:.4rem 0 0;">原液量超過針筒總量，請把「1 mL/h ＝」調小或加大針筒。</p>' : '');
 }
 function cRender(edited) {
