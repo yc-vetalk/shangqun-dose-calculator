@@ -475,6 +475,9 @@ html { font-size: 92%; }
 .druguse li + li { margin-top: .15rem; }
 .druguse li strong { color: var(--fg); font-weight: 650; }
 .druguse .du-src { display: block; margin-top: .2rem; font-size: .78rem; color: var(--fg-faint); }
+.formula { margin: -.4rem 0 1rem; font-size: .88rem; color: var(--fg-muted); }
+.formula summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.formula p { margin: .4rem 0 0 1rem; }
 .calc-intro { margin: 0 0 1rem; color: var(--fg-muted); font-size: .95rem; }
 /* ===== 急救分頁 ===== */
 .er-top { padding: 1rem 1.3rem !important; }
@@ -606,7 +609,8 @@ html { font-size: 92%; }
 
     <div class="section" id="section-cri">
       <div class="section-head"><div class="section-num">3</div><h2>心臟/一般藥物 CRI</h2></div>
-      <p class="section-desc">配一支針筒，讓「速率 1 mL/h ＝ X µg/kg/min」，之後要調劑量只要乘以速率。公式：<strong>藥量 mg ＝ 體重 × X × 0.06 × 針筒總量</strong>（0.06 ＝ 60 分鐘 ÷ 1000，把 µg/kg/min 換成 mg/h）。Lasix 的單位是 mg/kg/h，不用乘 0.06。</p>
+      <p class="section-desc">配一支針筒，讓「速率 1 mL/h ＝ X µg/kg/min」。做法是讓針筒裡<strong>每 1 mL 剛好裝一小時的藥量</strong>：幫浦每小時推 1 mL，就剛好給到 X；之後要調劑量，只要調速率。</p>
+      <details class="formula"><summary>公式</summary><p>藥量 mg ＝ 體重 × X × 0.06 × 針筒總量（0.06 ＝ 60 分鐘 ÷ 1000，把 µg/kg/min 換成 mg/h）。Lasix、Metoclopramide 的單位是 mg/kg/h，不用乘 0.06：藥量 mg ＝ 體重 × X × 針筒總量。</p></details>
       <div class="calc">
         <div class="row">
           <div class="f"><span class="lab">藥物</span><select id="c_drug"></select></div>
@@ -867,10 +871,13 @@ function cPlan() {
   }
   const mg = CP.c_bw * CP.c_X * K * CP.c_V, stock = mg / CP.c_cs;
   CA = { stock, dil: CP.c_V - stock, total: CP.c_V }; Cbase = Object.assign({}, CA);
+  const perH = CP.c_bw * CP.c_X * K;   /* 一小時要給的 mg */
   $('c_steps').innerHTML = '<div class="recipe">' +
-    '<div class="rstep"><span class="rn">1</span><span class="rk">藥量</span><span>' + f(CP.c_bw) + ' kg × ' + f(CP.c_X) + ' ' + U + (K === 1 ? ' × ' : ' × 0.06 × ') + f(CP.c_V) + ' mL ＝ <b>' + f(mg) + ' mg</b></span></div>' +
-    '<div class="rstep"><span class="rn">2</span><span class="rk">原液</span><span>' + f(mg) + ' mg ÷ ' + f(CP.c_cs) + ' mg/mL ＝ <b>' + f(stock) + ' mL</b></span></div>' +
-    '<div class="rstep"><span class="rn">3</span><span class="rk">配</span><span>抽原液 <b>' + f(stock) + ' mL</b> ＋ N/S <b>' + f(CP.c_V - stock) + ' mL</b> ＝ ' + f(CP.c_V) + ' mL → <b>1 mL/h ＝ ' + f(CP.c_X) + ' ' + U + '</b></span></div>' +
+    '<div class="rstep"><span class="rn">1</span><span class="rk">一小時</span><span>' + (K === 1
+      ? f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg ＝ <b>' + f(perH, 3) + ' mg</b>'
+      : f(CP.c_X) + ' ' + U + ' × ' + f(CP.c_bw) + ' kg × 60 分鐘 ＝ ' + f(CP.c_X * CP.c_bw * 60, 1) + ' µg ＝ <b>' + f(perH, 3) + ' mg</b>') + '</span></div>' +
+    '<div class="rstep"><span class="rn">2</span><span class="rk">每 mL</span><span>1 mL/h 要剛好給這麼多 → 每 1 mL 裝 <b>' + f(perH, 3) + ' mg</b>（濃度 ' + f(perH, 3) + ' mg/mL）</span></div>' +
+    '<div class="rstep"><span class="rn">3</span><span class="rk">針筒</span><span>' + f(perH, 3) + ' mg/mL × ' + f(CP.c_V) + ' mL ＝ ' + f(mg) + ' mg ÷ 原液 ' + f(CP.c_cs) + ' mg/mL → 抽原液 <b>' + f(stock) + ' mL</b> ＋ N/S <b>' + f(CP.c_V - stock) + ' mL</b></span></div>' +
     '</div>' + (stock > CP.c_V ? '<p class="bad" style="color:var(--red);font-weight:600;margin:.4rem 0 0;">原液量超過針筒總量，請把「1 mL/h ＝」調小或加大針筒。</p>' : '');
 }
 function cRender(edited) {
